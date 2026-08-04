@@ -17,7 +17,7 @@ export async function backupDatabase(db) {
 
     switch (db.type) {
       case "sqlite":
-        await backupSqlite(db.path, backupPath);
+        await backupSqlite(db, backupPath);
         break;
       case "mysql":
         await backupMysql(db.url, backupPath);

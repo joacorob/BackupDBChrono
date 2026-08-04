@@ -5,6 +5,8 @@ export function createBackupFileName(dbName, type) {
       ? "sql"
       : type === "mongodb"
         ? "archive"
-        : "json";
+        : type === "sqlite"
+          ? "db"
+          : "json";
   return `${dbName}-backup-${date}.${extension}`;
 }
