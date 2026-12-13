@@ -146,6 +146,29 @@ Run the test suite using the following command:
 
 ---
 
+## Downloading a backup
+
+Backups are **private**. The bucket cannot be listed and every object requires
+authentication, so there is no anonymous URL to `curl`. Each database gets a
+fixed key at `{db}/latest.gz` plus the last 10 timestamped backups.
+
+Download it with a **read-only, bucket-scoped Spaces key** (DigitalOcean >
+Spaces > Access Keys > Create, scoped to the backups bucket with `Read`
+permission). Never use the account-wide key from this project's `.env`: it can
+write and delete every bucket in the account.
+
+```bash
+export AWS_ACCESS_KEY_ID=...      # read-only key
+export AWS_SECRET_ACCESS_KEY=...
+export AWS_REGION=fra1
+
+aws s3 cp "s3://db-backups-dad720/ricky/latest.gz" ./latest.gz \
+  --endpoint-url "https://fra1.digitaloceanspaces.com"
+```
+
+In CI, keep those two values in the repository's secrets and pass them as `env`
+on the download step.
+
 ## Project Roadmap
 
 - [x] **`Task 1`**: <strike>Implement feature one.</strike>

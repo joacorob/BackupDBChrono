@@ -37,11 +37,11 @@ export async function uploadToS3(filePath, dbName) {
       Body: fileStream,
       ContentLength: fileStats.size,
       ContentType: "application/gzip",
-      ACL: "public-read",
     })
   );
 
-  // Copy as latest so there's always a fixed URL
+  // Copy as latest so there's always a fixed key. The object is PRIVATE:
+  // consumers must authenticate (read-only Spaces key) or use a signed URL.
   const latestKey = `${dbName}/latest.gz`;
   await s3Client.send(
     new CopyObjectCommand({
@@ -50,7 +50,6 @@ export async function uploadToS3(filePath, dbName) {
       Key: latestKey,
       ContentType: "application/gzip",
       MetadataDirective: "REPLACE",
-      ACL: "public-read",
     })
   );
 
